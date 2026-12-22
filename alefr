@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alefr — AI Visibility & GEO Audit</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #FAF9F5;
+      color: #1F1E1D;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      color: #1F1E1D;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      background-color: #D97757;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .badge {
+      font-size: 12px;
+      color: #6B6860;
+      background: #F0EEE6;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto 60px auto;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 40px;
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.6px;
+      margin-bottom: 14px;
+      color: #1F1E1D;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: #6B6860;
+      line-height: 1.6;
+      max-width: 540px;
+      margin-bottom: 34px;
+    }
+
+    .audit-card {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid #E5E3DC;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      text-align: left;
+    }
+
+    .input-group {
+      margin-bottom: 14px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #6B6860;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 13px 15px;
+      font-size: 15px;
+      border: 1px solid #E5E3DC;
+      border-radius: 12px;
+      background: #FAF9F5;
+      color: #1F1E1D;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .input-group input:focus {
+      border-color: #D97757;
+      background: #FFFFFF;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .helper-text {
+      font-size: 13px;
+      color: #8A867C;
+    }
+
+    .audit-btn {
+      background-color: #D97757;
+      color: #FFFFFF;
+      border: none;
+      padding: 12px 22px;
+      font-size: 15px;
+      font-weight: 500;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .audit-btn:hover {
+      background-color: #C46546;
+    }
+
+    .result-box {
+      display: none;
+      width: 100%;
+      margin-top: 24px;
+      background: #FFFFFF;
+      border: 1px solid #E5E3DC;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: left;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .result-title {
+      font-weight: 600;
+      color: #D97757;
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 30px; }
+      .audit-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <span class="logo-dot"></span> Alefr
+    </div>
+    <div class="badge">GEO Audit & Auto-Fix</div>
+  </header>
+
+  <main>
+    <h1>Why isn't AI recommending your business?</h1>
+    <p class="subtitle">
+      Enter your website to get a clear GEO audit—see what is blocking ChatGPT, Gemini, and Perplexity from recommending you, and fix it automatically.
+    </p>
+
+    <div class="audit-card">
+      <div class="input-group">
+        <label for="website">Business Website</label>
+        <input type="url" id="website" placeholder="https://yourbusiness.com" />
+      </div>
+
+      <div class="input-group">
+        <label for="business">Business Name & City</label>
+        <input type="text" id="business" placeholder="e.g., Bright Smile Dental, Chicago" />
+      </div>
+
+      <div class="card-footer">
+        <span class="helper-text">Instant GEO scan • WordPress auto-fix ready</span>
+        <button class="audit-btn" onclick="startAudit()">Run Free Audit →</button>
+      </div>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <div class="result-title">Alefr Scanner Ready</div>
+      <p id="resultText"></p>
+    </div>
+  </main>
+
+  <script>
+    function startAudit() {
+      const website = document.getElementById("website").value.trim();
+      const business = document.getElementById("business").value.trim();
+      const box = document.getElementById("resultBox");
+      const text = document.getElementById("resultText");
+
+      if (!website) {
+        alert("Please enter a website URL first.");
+        return;
+      }
+
+      box.style.display = "block";
+      text.textContent =
+        "Website received: " + website +
+        (business ? " (" + business + ")" : "") +
+        ". Alefr's interface is live! Next, we will connect the AI audit engine to scan this site in real time.";
+    }
+  </script>
+
+</body>
+</html>
